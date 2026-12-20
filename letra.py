@@ -4,602 +4,370 @@ import math
 
 pygame.init()
 
-# ==========================================
 # TELA
-# ==========================================
+info = pygame.display.Info()
+LARGURA = info.current_w
+ALTURA = info.current_h
 
-tela = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+tela = pygame.display.set_mode(
+    (LARGURA, ALTURA),
+    pygame.FULLSCREEN
+)
+
 pygame.display.set_caption("Last Night on Earth")
-
-LARGURA, ALTURA = tela.get_size()
-
 relogio = pygame.time.Clock()
 
-# ==========================================
 # CORES
-# ==========================================
-
-VERMELHO = (190, 15, 35)
 VINHO = (65, 5, 20)
+VERMELHO = (190, 15, 35)
 BRANCO = (245, 240, 240)
-VINHO_CLARO = (115, 15, 35)
+VINHO_CLARO = (110, 15, 35)
 
-# ==========================================
 # FONTES
-# ==========================================
-
-titulo = pygame.font.SysFont("serif", 65, bold=True)
-artista = pygame.font.SysFont("serif", 28)
-
+fonte_titulo = pygame.font.SysFont("serif", 65)
+fonte_artista = pygame.font.SysFont("serif", 35)
 fonte_original = pygame.font.SysFont("serif", 52)
 fonte_traducao = pygame.font.SysFont("serif", 38)
 
-# ==========================================
-# LINHA DO TEMPO
-# Formato: início, fim, original, tradução, símbolo
-# ==========================================
-
+# LETRA, TRADUÇÃO, TEMPO E SÍMBOLO
 musica = [
+    (16, 20, "I text a postcard sent to you",
+     "Eu escrevi um cartão postal e enviei para você", "envelope"),
 
-    (16, 20,
-     "I text a postcard sent to you",
-     "Eu mando uma mensagem de texto para um cartão postal enviado para você",
-     "envelope"),
+    (21, 24, "Did it go through?",
+     "Você recebeu?", None),
 
-    (21, 24,
-     "Did it go through?",
-     "Isso passou?",
-     "envelope"),
+    (25, 31, "Sendin' all my love to you",
+     "Enviando todo meu amor para você", "envelope"),
 
-    (25, 31,
-     "Sendin' all my love to you",
-     "Enviando todo meu amor para você",
-     None),
+    (33, 36, "You are the moonlight of my life",
+     "Você é o luar da minha vida", "lua"),
 
-    (33, 37,
-     "You are the moonlight of my life",
-     "Você é o luar da minha vida",
-     "lua"),
+    (37, 40, "Every night",
+     "Todas as noites", "lua"),
 
-    (38, 40,
-     "Every night",
-     "Todas as noites",
-     None),
+    (41, 47, "Givin' all my love to you",
+     "Dando todo meu amor para você", "coracao"),
 
-    (41, 47,
-     "Givin' all my love to you",
-     "Dando todo meu amor para você",
-     None),
+    (48, 55, "My beatin' heart belongs to you",
+     "Os batimentos do meu coração pertencem a você", "coracao"),
 
-    (48, 55,
-     "My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você",
-     "coracao"),
+    (58, 64, "I walked for miles 'til I found you",
+     "Eu andei por milhas até encontrar você", "estrada"),
 
-    (57, 64,
-     "I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você",
-     "estrada"),
+    (64, 68, "I'm here to honour you",
+     "Estou aqui para honrar você", None),
 
-    (64, 68,
-     "I'm here to honour you",
-     "Estou aqui para homenageá-lo",
-     None),
+    (68, 73, "If I lose everything in the fire",
+     "Se eu perder tudo no fogo", "fogo"),
 
-    (68, 73,
-     "If I lose everything in the fire",
-     "Se eu perder tudo no fogo",
-     "fogo"),
+    (74, 79, "I'm sendin' all my love to you",
+     "Estou enviando todo o meu amor para você", "envelope"),
 
-    (74, 79,
-     "I'm sendin' all my love to you",
-     "Estou enviando todo o meu amor para você",
-     None),
+    (92, 97, "With every breath that I am worth",
+     "Com cada respiração de que sou digno", None),
 
-    (92, 97,
-     "With every breath that I am worth",
-     "Com cada respiração que valho",
-     None),
+    (97, 100, "Here on Earth",
+     "Aqui na Terra", "terra"),
 
-    (97, 100,
-     "Here on Earth",
-     "Aqui na Terra",
-     "terra"),
+    (101, 106, "I'm sendin' all my love to you",
+     "Estou enviando todo o meu amor para você", "envelope"),
 
-    (101, 106,
-     "I'm sendin' all my love to you",
-     "Estou enviando todo o meu amor para você",
-     None),
+    (108, 113, "So if you dare to second-guess",
+     "Se você se atrever a pensar duas vezes", None),
 
-    (108, 113,
-     "So if you dare to second-guess",
-     "Então, se você se atreve a questionar",
-     None),
+    (113, 117, "You can rest",
+     "Você pode descansar", None),
 
-    (113, 117,
-     "You can rest",
-     "Você pode descansar",
-     None),
+    (117, 122, "Assured that all my love's for you",
+     "Garantido que todo meu amor pertence a você", "coracao"),
 
-    (117, 122,
-     "Assured that all my love's for you",
-     "Garantido que todo meu amor é por você",
-     "coracao"),
+    (125, 131, "My beatin' heart belongs to you",
+     "Os batimentos do meu coração pertencem a você", "coracao"),
 
-    (125, 131,
-     "My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você",
-     "coracao"),
+    (132, 139, "I walked for miles 'til I found you",
+     "Eu andei por milhas até encontrar você", "estrada"),
 
-    (132, 139,
-     "I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você",
-     "estrada"),
+    (140, 143, "I'm here to honour you",
+     "Estou aqui para honrar você", None),
 
-    (140, 143,
-     "I'm here to honour you",
-     "Estou aqui para homenageá-lo",
-     None),
+    (144, 148, "If I lose everything in the fire",
+     "Se eu perder tudo no fogo", "fogo"),
 
-    (144, 148,
-     "If I lose everything in the fire",
-     "Se eu perder tudo no fogo",
-     "fogo"),
+    (149, 157, "I'm sendin' all my love to you",
+     "Estou enviando todo o meu amor para você", "envelope"),
 
-    (149, 157,
-     "I'm sendin' all my love to you",
-     "Estou enviando todo o meu amor para você",
-     None),
+    (184, 191, "My beatin' heart belongs to you",
+     "Os batimentos do meu coração pertencem a você", "coracao"),
 
-    (184, 191,
-     "My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você",
-     "coracao"),
+    (192, 200, "I walked for miles 'til I found you",
+     "Eu andei por milhas até encontrar você", "estrada"),
 
-    (192, 200,
-     "I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você",
-     "estrada"),
+    (201, 204, "I'm here to honour you",
+     "Estou aqui para honrar você", None),
 
-    (201, 204,
-     "I'm here to honour you",
-     "Estou aqui para homenageá-lo",
-     None),
+    (204, 209, "If I lose everything in the fire",
+     "Se eu perder tudo no fogo", "fogo"),
 
-    (204, 209,
-     "If I lose everything in the fire",
-     "Se eu perder tudo no fogo",
-     "fogo"),
-
-    # FINAL PROVISÓRIO: ajustar quando confirmar o tempo
-    (209, 215,
-     "Did I ever make it through?",
-     "Eu já consegui passar?",
-     "envelope")
+    # Fim provisório: 3:35
+    (209, 215, "Did I ever make it through?",
+     "Será que eu consegui?", "envelope")
 ]
 
 
-# ==========================================
-# EVENTOS
-# ==========================================
+# DESENHO DOS SÍMBOLOS
 
-def verificar_eventos():
-    for evento in pygame.event.get():
+def desenhar_envelope(x, y):
+    pygame.draw.rect(
+        tela, VERMELHO,
+        (x - 65, y - 42, 130, 84), 4
+    )
 
-        if evento.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
+    pygame.draw.line(
+        tela, VERMELHO,
+        (x - 65, y - 42), (x, y + 8), 4
+    )
 
-        if evento.type == pygame.KEYDOWN:
+    pygame.draw.line(
+        tela, VERMELHO,
+        (x + 65, y - 42), (x, y + 8), 4
+    )
 
-            if evento.key == pygame.K_ESCAPE:
-                pygame.quit()
-                sys.exit()
+
+def desenhar_lua(x, y):
+    pygame.draw.circle(tela, VERMELHO, (x, y), 55)
+
+    pygame.draw.circle(
+        tela, VINHO, (x + 25, y - 18), 52
+    )
 
 
-# ==========================================
+def desenhar_coracao(x, y):
+    pontos = []
+
+    for angulo in range(0, 360, 3):
+        t = math.radians(angulo)
+
+        px = 16 * math.sin(t) ** 3
+        py = (
+            13 * math.cos(t)
+            - 5 * math.cos(2 * t)
+            - 2 * math.cos(3 * t)
+            - math.cos(4 * t)
+        )
+
+        pontos.append((
+            int(x + px * 5),
+            int(y - py * 5)
+        ))
+
+    pygame.draw.polygon(tela, VERMELHO, pontos, 4)
+
+
+def desenhar_estrada(x, y):
+    pygame.draw.line(
+        tela, VERMELHO,
+        (x - 75, y + 65),
+        (x - 25, y - 65), 4
+    )
+
+    pygame.draw.line(
+        tela, VERMELHO,
+        (x + 75, y + 65),
+        (x + 25, y - 65), 4
+    )
+
+    pygame.draw.line(
+        tela, BRANCO,
+        (x, y + 55),
+        (x, y - 55), 3
+    )
+
+
+def desenhar_fogo(x, y):
+    pontos = [
+        (x, y - 75),
+        (x + 35, y - 15),
+        (x + 25, y + 50),
+        (x, y + 70),
+        (x - 30, y + 40),
+        (x - 35, y - 10)
+    ]
+
+    pygame.draw.polygon(tela, VERMELHO, pontos, 4)
+
+    pygame.draw.polygon(
+        tela, BRANCO,
+        [
+            (x, y + 35),
+            (x + 12, y - 5),
+            (x - 10, y + 5)
+        ],
+        2
+    )
+
+
+def desenhar_terra(x, y):
+    pygame.draw.circle(tela, VERMELHO, (x, y), 65, 4)
+
+    pygame.draw.arc(
+        tela, VERMELHO,
+        (x - 35, y - 60, 70, 120),
+        0, math.pi * 2, 3
+    )
+
+    pygame.draw.arc(
+        tela, VERMELHO,
+        (x - 60, y - 30, 120, 60),
+        0, math.pi * 2, 3
+    )
+
+
+def desenhar_simbolo(nome):
+    x = LARGURA // 2
+    y = ALTURA // 2 - 150
+
+    if nome == "envelope":
+        desenhar_envelope(x, y)
+
+    elif nome == "lua":
+        desenhar_lua(x, y)
+
+    elif nome == "coracao":
+        desenhar_coracao(x, y)
+
+    elif nome == "estrada":
+        desenhar_estrada(x, y)
+
+    elif nome == "fogo":
+        desenhar_fogo(x, y)
+
+    elif nome == "terra":
+        desenhar_terra(x, y)
+
+
 # QUEBRA DE TEXTO
-# ==========================================
 
 def quebrar_texto(texto, fonte, largura_maxima):
-
     palavras = texto.split()
     linhas = []
-    linha_atual = ""
+    linha = ""
 
     for palavra in palavras:
-
-        teste = linha_atual + " " + palavra
+        teste = linha + " " + palavra if linha else palavra
 
         if fonte.size(teste)[0] <= largura_maxima:
-            linha_atual = teste.strip()
-
+            linha = teste
         else:
-            if linha_atual:
-                linhas.append(linha_atual)
+            linhas.append(linha)
+            linha = palavra
 
-            linha_atual = palavra
-
-    if linha_atual:
-        linhas.append(linha_atual)
+    if linha:
+        linhas.append(linha)
 
     return linhas
 
 
-# ==========================================
-# SÍMBOLOS VISUAIS
-# ==========================================
+def escrever_centralizado(texto, fonte, cor, y):
+    linhas = quebrar_texto(texto, fonte, LARGURA - 100)
 
-def desenhar_simbolo(tipo, superficie):
+    altura_linha = fonte.get_linesize()
+    altura_total = len(linhas) * altura_linha
 
-    centro_x = 90
-    centro_y = 65
+    inicio_y = y - altura_total // 2
 
-    # CARTA / ENVELOPE
-    if tipo == "envelope":
+    for i, linha in enumerate(linhas):
+        imagem = fonte.render(linha, True, cor)
 
-        pygame.draw.rect(
-            superficie, VERMELHO,
-            (35, 35, 110, 65), 3
-        )
-
-        pygame.draw.line(
-            superficie, VERMELHO,
-            (35, 35), (90, 78), 3
-        )
-
-        pygame.draw.line(
-            superficie, VERMELHO,
-            (145, 35), (90, 78), 3
-        )
-
-        pygame.draw.line(
-            superficie, VERMELHO,
-            (35, 100), (75, 68), 2
-        )
-
-        pygame.draw.line(
-            superficie, VERMELHO,
-            (145, 100), (105, 68), 2
-        )
-
-    # LUA
-    elif tipo == "lua":
-
-        pygame.draw.circle(
-            superficie, VERMELHO,
-            (85, 65), 42, 3
-        )
-
-        pygame.draw.circle(
-            superficie, VINHO,
-            (105, 48), 38
-        )
-
-        pygame.draw.circle(
-            superficie, VERMELHO,
-            (85, 65), 42, 2
-        )
-
-        pygame.draw.circle(
-            superficie, BRANCO,
-            (35, 25), 2
-        )
-
-        pygame.draw.circle(
-            superficie, BRANCO,
-            (145, 105), 2
-        )
-
-    # CORAÇÃO
-    elif tipo == "coracao":
-
-        pygame.draw.circle(
-            superficie, VERMELHO,
-            (68, 52), 25
-        )
-
-        pygame.draw.circle(
-            superficie, VERMELHO,
-            (112, 52), 25
-        )
-
-        pygame.draw.polygon(
-            superficie, VERMELHO,
-            [(44, 65), (136, 65), (90, 115)]
-        )
-
-    # ESTRADA
-    elif tipo == "estrada":
-
-        pygame.draw.polygon(
-            superficie, VINHO_CLARO,
-            [(65, 30), (115, 30), (155, 115), (25, 115)]
-        )
-
-        pygame.draw.line(
-            superficie, BRANCO,
-            (90, 40), (90, 58), 3
-        )
-
-        pygame.draw.line(
-            superficie, BRANCO,
-            (90, 70), (90, 85), 3
-        )
-
-        pygame.draw.line(
-            superficie, BRANCO,
-            (90, 98), (90, 108), 3
-        )
-
-    # FOGO
-    elif tipo == "fogo":
-
-        pygame.draw.polygon(
-            superficie, VERMELHO,
-            [
-                (90, 15),
-                (115, 52),
-                (130, 75),
-                (120, 105),
-                (90, 120),
-                (60, 105),
-                (50, 75),
-                (68, 50)
-            ]
-        )
-
-        pygame.draw.polygon(
-            superficie, BRANCO,
-            [
-                (90, 65),
-                (105, 88),
-                (90, 108),
-                (75, 88)
-            ]
-        )
-
-    # TERRA
-    elif tipo == "terra":
-
-        pygame.draw.circle(
-            superficie, VERMELHO,
-            (90, 65), 43, 3
-        )
-
-        pygame.draw.arc(
-            superficie, BRANCO,
-            (60, 38, 60, 55),
-            0, math.pi * 1.5, 2
-        )
-
-        pygame.draw.arc(
-            superficie, BRANCO,
-            (65, 65, 55, 40),
-            0, math.pi, 2
-        )
-
-
-# ==========================================
-# DESENHAR LETRAS
-# ==========================================
-
-def desenhar_letras(original, traducao, opacidade):
-
-    linhas_original = quebrar_texto(
-        original, fonte_original, LARGURA - 70
-    )
-
-    linhas_traducao = quebrar_texto(
-        traducao, fonte_traducao, LARGURA - 70
-    )
-
-    altura_original = (
-        len(linhas_original) * fonte_original.get_linesize()
-    )
-
-    altura_traducao = (
-        len(linhas_traducao) * fonte_traducao.get_linesize()
-    )
-
-    espacamento = 22
-
-    altura_total = (
-        altura_original + espacamento + altura_traducao
-    )
-
-    y = ALTURA // 2 - altura_total // 2 + 45
-
-    for linha in linhas_original:
-
-        texto = fonte_original.render(
-            linha, True, VERMELHO
-        )
-
-        texto.set_alpha(opacidade)
-
-        retangulo = texto.get_rect(
+        retangulo = imagem.get_rect(
             center=(
                 LARGURA // 2,
-                y + fonte_original.get_linesize() // 2
+                inicio_y + i * altura_linha + altura_linha // 2
             )
         )
 
-        tela.blit(texto, retangulo)
-
-        y += fonte_original.get_linesize()
-
-    y += espacamento
-
-    for linha in linhas_traducao:
-
-        texto = fonte_traducao.render(
-            linha, True, BRANCO
-        )
-
-        texto.set_alpha(opacidade)
-
-        retangulo = texto.get_rect(
-            center=(
-                LARGURA // 2,
-                y + fonte_traducao.get_linesize() // 2
-            )
-        )
-
-        tela.blit(texto, retangulo)
-
-        y += fonte_traducao.get_linesize()
+        tela.blit(imagem, retangulo)
 
 
-# ==========================================
-# TELA INICIAL
-# ==========================================
+# ABERTURA
 
-def tela_inicial():
+def tela_abertura():
+    tela.fill(VINHO)
 
-    aguardando = True
+    titulo = fonte_titulo.render(
+        "LAST NIGHT ON EARTH", True, VERMELHO
+    )
 
-    while aguardando:
+    artista = fonte_artista.render(
+        "GREEN DAY", True, BRANCO
+    )
 
-        verificar_eventos()
+    tela.blit(
+        titulo,
+        titulo.get_rect(center=(LARGURA // 2, ALTURA // 2 - 35))
+    )
 
+    tela.blit(
+        artista,
+        artista.get_rect(center=(LARGURA // 2, ALTURA // 2 + 35))
+    )
+
+
+# CENA DA MÚSICA
+
+def desenhar_trecho(original, traducao, simbolo):
+    tela.fill(VINHO)
+
+    if simbolo:
+        desenhar_simbolo(simbolo)
+
+    escrever_centralizado(
+        original,
+        fonte_original,
+        VERMELHO,
+        ALTURA // 2
+    )
+
+    escrever_centralizado(
+        traducao,
+        fonte_traducao,
+        BRANCO,
+        ALTURA // 2 + 85
+    )
+
+
+# EXECUÇÃO AUTOMÁTICA
+
+inicio_programa = pygame.time.get_ticks()
+
+rodando = True
+
+while rodando:
+
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            rodando = False
+
+    tempo = (pygame.time.get_ticks() - inicio_programa) / 1000
+
+    if tempo < 16:
+        tela_abertura()
+
+    else:
         tela.fill(VINHO)
-
-        texto = titulo.render(
-            "LAST NIGHT ON EARTH", True, VERMELHO
-        )
-
-        texto_artista = artista.render(
-            "GREEN DAY", True, BRANCO
-        )
-
-        instrucoes = pygame.font.SysFont(
-            "serif", 22
-        ).render(
-            "Pressione ESPAÇO quando iniciar a música",
-            True, BRANCO
-        )
-
-        tela.blit(
-            texto,
-            texto.get_rect(
-                center=(LARGURA // 2, ALTURA // 2 - 50)
-            )
-        )
-
-        tela.blit(
-            texto_artista,
-            texto_artista.get_rect(
-                center=(LARGURA // 2, ALTURA // 2 + 25)
-            )
-        )
-
-        tela.blit(
-            instrucoes,
-            instrucoes.get_rect(
-                center=(LARGURA // 2, ALTURA // 2 + 110)
-            )
-        )
-
-        pygame.display.flip()
-
-        for evento in pygame.event.get():
-
-            if evento.type == pygame.KEYDOWN:
-
-                if evento.key == pygame.K_ESCAPE:
-                    pygame.quit()
-                    sys.exit()
-
-                if evento.key == pygame.K_SPACE:
-                    aguardando = False
-
-        relogio.tick(60)
-
-
-# ==========================================
-# EXECUÇÃO DA TIMELINE
-# ==========================================
-
-def executar_musica():
-
-    inicio_reproducao = pygame.time.get_ticks()
-
-    executando = True
-
-    while executando:
-
-        verificar_eventos()
-
-        tempo_atual = (
-            pygame.time.get_ticks() - inicio_reproducao
-        ) / 1000
-
-        tela.fill(VINHO)
-
-        trecho_atual = None
 
         for inicio, fim, original, traducao, simbolo in musica:
 
-            if inicio <= tempo_atual < fim:
-                trecho_atual = (
-                    inicio, fim, original, traducao, simbolo
+            if inicio <= tempo < fim:
+                desenhar_trecho(
+                    original,
+                    traducao,
+                    simbolo
                 )
                 break
 
-        if trecho_atual:
-
-            inicio, fim, original, traducao, simbolo = trecho_atual
-
-            tempo_trecho = tempo_atual - inicio
-
-            opacidade = min(
-                255,
-                int(tempo_trecho / 0.6 * 255)
-            )
-
-            # SÍMBOLO
-            if simbolo:
-
-                superficie_simbolo = pygame.Surface(
-                    (180, 130), pygame.SRCALPHA
-                )
-
-                desenhar_simbolo(
-                    simbolo, superficie_simbolo
-                )
-
-                superficie_simbolo.set_alpha(opacidade)
-
-                tela.blit(
-                    superficie_simbolo,
-                    (
-                        LARGURA // 2 - 90,
-                        ALTURA // 2 - 230
-                    )
-                )
-
-            # LETRA E TRADUÇÃO
-            desenhar_letras(
-                original,
-                traducao,
-                opacidade
-            )
-
-        pygame.display.flip()
-
-        relogio.tick(60)
-
-
-# ==========================================
-# FINALIZAÇÃO
-# ==========================================
-
-tela_inicial()
-
-executar_musica()
+    pygame.display.flip()
+    relogio.tick(60)
 
 pygame.quit()
 sys.exit()
-
-    
