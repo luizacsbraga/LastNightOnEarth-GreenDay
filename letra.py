@@ -4,33 +4,31 @@ import textwrap
 
 pygame.init()
 
-# TELA
 tela = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 pygame.display.set_caption("Last Night on Earth")
 
 LARGURA, ALTURA = tela.get_size()
 
-# CORES
 VERMELHO = (190, 15, 35)
 VINHO = (65, 5, 20)
 BRANCO = (245, 240, 240)
 
-# FONTES
 titulo = pygame.font.SysFont("serif", 65, bold=True)
 artista = pygame.font.SysFont("serif", 28)
 
-fonte_original = pygame.font.SysFont("serif", 40)
-fonte_traducao = pygame.font.SysFont("serif", 29)
+fonte_original = pygame.font.SysFont("serif", 80)
+fonte_traducao = pygame.font.SysFont("serif", 58)
 
 relogio = pygame.time.Clock()
 
-# LETRA E TRADUÇÃO
+#letra
 musica = [
-    ("I text a postcard sent to you",
-     "Eu mando uma mensagem de texto para um cartão postal enviado para você"),
+    (0.16, 0.21, 
+     "I text a postcard sent to you",
+     "Eu escrevi um cartão postal e enviei para você"),
 
     ("Did it go through?",
-     "Isso passou?"),
+     "Você recebeu?"),
 
     ("Sendin' all my love to you",
      "Enviando todo meu amor para você"),
@@ -45,13 +43,13 @@ musica = [
      "Dando todo meu amor para você"),
 
     ("My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você"),
+     "Os batimentos do meu coração pertencem a você"),
 
     ("I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você"),
+     "Eu andei por milhas até encontrar você"),
 
     ("I'm here to honour you",
-     "Estou aqui para homenageá-lo"),
+     "Estou aqui para te honrar"),
 
     ("If I lose everything in the fire",
      "Se eu perder tudo no fogo"),
@@ -60,7 +58,7 @@ musica = [
      "Estou enviando todo o meu amor para você"),
 
     ("With every breath that I am worth",
-     "Com cada respiração que valho"),
+     "Com toda respiração que eu sou digno"),
 
     ("Here on Earth",
      "Aqui na Terra"),
@@ -69,7 +67,7 @@ musica = [
      "Estou enviando todo o meu amor para você"),
 
     ("So if you dare to second-guess",
-     "Então, se você se atreve a questionar"),
+     "Se você se atrever a pensar duas vezes"),
 
     ("You can rest",
      "Você pode descansar"),
@@ -78,13 +76,13 @@ musica = [
      "Garantido que todo meu amor é por você"),
 
     ("My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você"),
+     "Os batimentos do meu coração pertencem a você"),
 
     ("I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você"),
+     "Eu andei por milhas até encontrar você"),
 
     ("I'm here to honour you",
-     "Estou aqui para homenageá-lo"),
+     "Estou aqui para honrar você"),
 
     ("If I lose everything in the fire",
      "Se eu perder tudo no fogo"),
@@ -93,19 +91,19 @@ musica = [
      "Estou enviando todo o meu amor para você"),
 
     ("My beatin' heart belongs to you",
-     "Meu coração batendo pertence a você"),
+     "Os batimentos do meu coração pertencem a você"),
 
     ("I walked for miles 'til I found you",
-     "Eu andei por quilômetros até encontrar você"),
+     "Eu andei por milhas até encontrar você"),
 
     ("I'm here to honour you",
-     "Estou aqui para homenageá-lo"),
+     "Estou aqui para honrar você"),
 
     ("If I lose everything in the fire",
      "Se eu perder tudo no fogo"),
 
     ("Did I ever make it through?",
-     "Eu já consegui passar?")
+     "Será que eu consegui?")
 ]
 
 
